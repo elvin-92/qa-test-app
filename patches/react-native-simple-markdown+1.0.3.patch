@@ -1,0 +1,22 @@
+diff --git a/node_modules/react-native-simple-markdown/index.js b/node_modules/react-native-simple-markdown/index.js
+index 6b7cd40..f710baa 100644
+--- a/node_modules/react-native-simple-markdown/index.js
++++ b/node_modules/react-native-simple-markdown/index.js
+@@ -120,7 +120,7 @@ export default class Markdown extends Component{
+     return {
+       style: styles
+     }
+-  },
++  }
+ 
+   componentWillMount() {
+     const mergedStyles = _.merge({}, styles, this.props.style)
+@@ -133,7 +133,7 @@ export default class Markdown extends Component{
+       return parser(blockSource, {inline: false})
+     }
+     this.renderer = SimpleMarkdown.reactFor(SimpleMarkdown.ruleOutput(rules, 'react'))
+-  },
++  }
+ 
+   render() {
+ 
