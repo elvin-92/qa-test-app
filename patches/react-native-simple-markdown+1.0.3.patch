@@ -1,17 +1,25 @@
 diff --git a/node_modules/react-native-simple-markdown/index.js b/node_modules/react-native-simple-markdown/index.js
-index 6b7cd40..f710baa 100644
+index 6b7cd40..a894197 100644
 --- a/node_modules/react-native-simple-markdown/index.js
 +++ b/node_modules/react-native-simple-markdown/index.js
-@@ -120,7 +120,7 @@ export default class Markdown extends Component{
-     return {
-       style: styles
-     }
+@@ -116,11 +116,11 @@ const styles = {
+ 
+ export default class Markdown extends Component{
+ 
+-  getDefaultProps() {
+-    return {
+-      style: styles
+-    }
 -  },
-+  }
++  static defaultProps = {
++    rules: {},
++    style: styles,
++    styles: styles,
++  };  
  
    componentWillMount() {
      const mergedStyles = _.merge({}, styles, this.props.style)
-@@ -133,7 +133,7 @@ export default class Markdown extends Component{
+@@ -133,13 +133,13 @@ export default class Markdown extends Component{
        return parser(blockSource, {inline: false})
      }
      this.renderer = SimpleMarkdown.reactFor(SimpleMarkdown.ruleOutput(rules, 'react'))
@@ -20,3 +28,11 @@ index 6b7cd40..f710baa 100644
  
    render() {
  
+     const child = _.isArray(this.props.children)
+       ? this.props.children.join('') : this.props.children
+-    const tree = this.parse(child)
+-    return <View style={[styles.view, this.props.style.view]}>{this.renderer(tree)}</View>
++    const s = this.props.style || this.props.styles || styles;
++    return <View style={[styles.view, s && s.view]}>{/* ... */}</View>;
+   }
+ }
